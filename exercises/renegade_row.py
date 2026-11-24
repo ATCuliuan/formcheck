@@ -54,7 +54,7 @@ DEBOUNCE_HALF_REP = 3                # Frames before confirming premature loweri
 DEBOUNCE_ML_FAULT = 5
 
 # 5. Machine Learning Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.75
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 
 # 6. Model & Buffer Settings
 SEQUENCE_LENGTH = 30

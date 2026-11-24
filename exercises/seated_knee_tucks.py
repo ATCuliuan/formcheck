@@ -49,7 +49,7 @@ DEBOUNCE_SPEED = 3                   # Frames before flagging uncontrolled swing
 DEBOUNCE_HALF_REP = 4                # Frames before confirming early extension reversal
 DEBOUNCE_ML_FAULT = 5
 
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.75
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 SEQUENCE_LENGTH = 30
 POST_REP_FEEDBACK_FRAMES = 40
 

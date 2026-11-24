@@ -53,7 +53,7 @@ DEBOUNCE_HALF_REP = 4
 DEBOUNCE_ML_FAULT = 6
 
 # 6. Machine Learning Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.75
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 
 # 7. Model & Buffer Settings
 SEQUENCE_LENGTH = 30                 # ST-GCN temporal frame buffer size

@@ -47,7 +47,7 @@ DEBOUNCE_DROP = 2                    # Frames before flagging fast/uncontrolled 
 DEBOUNCE_HALF_REP = 3                # Frames before flagging premature upward reversal
 
 # 6. ST-GCN Machine Learning Model Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.90 # Required probability (>= 75%) before considering ML breakdown
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 DEBOUNCE_ML_FAULT = 5                # Consecutive frames required above threshold to trip ML fault
 
 # 7. Model & Buffer Settings

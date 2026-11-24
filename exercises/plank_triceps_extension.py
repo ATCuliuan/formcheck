@@ -49,7 +49,7 @@ DEBOUNCE_HALF_REP = 4                # Frames dropping before confirming prematu
 DEBOUNCE_ML_FAULT = 5                # Consecutive frames for ST-GCN fault
 
 # 5. Machine Learning Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.95 # Softmax confidence threshold
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 
 # 6. Model & Buffer Settings
 SEQUENCE_LENGTH = 30                 # ST-GCN temporal window

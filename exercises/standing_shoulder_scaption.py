@@ -55,7 +55,7 @@ DEBOUNCE_ML_FAULT = 6
 DEBOUNCE_WRIST_PATH = 3              # NEW: Fast response if wrists deviate from vertical path
 
 # 5. Machine Learning Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.78
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 
 # 6. Model & Buffer Settings
 SEQUENCE_LENGTH = 30

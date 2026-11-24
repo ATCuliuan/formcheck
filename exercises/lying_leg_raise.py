@@ -40,7 +40,7 @@ DEBOUNCE_OVER_RAISE = 3              # Frames before flagging leg going past 90-
 DEBOUNCE_HALF_REP = 5                # Consecutive frames dropping required before confirming descent
 DEBOUNCE_ML_FAULT = 5                # Consecutive frames required to trip ML fault
 
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.75 # Softmax probability threshold
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 SEQUENCE_LENGTH = 30                 # ST-GCN temporal frame buffer size
 POST_REP_FEEDBACK_FRAMES = 40        # Feedback display duration post-rep
 

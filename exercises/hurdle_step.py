@@ -52,7 +52,7 @@ DEBOUNCE_FALSE_START = 4             # Frames feet must be back together before 
 DEBOUNCE_ML_FAULT = 6
 
 # 6. Machine Learning Sensitivity
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.90
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 SEQUENCE_LENGTH = 30
 POST_REP_FEEDBACK_FRAMES = 40
 

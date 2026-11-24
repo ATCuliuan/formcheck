@@ -44,7 +44,7 @@ DEBOUNCE_TORSO = 5                   # Frames before flagging torso momentum swi
 DEBOUNCE_DROP = 3                    # Frames before flagging fast descent warning
 DEBOUNCE_ML_FAULT = 5
 
-ML_FAULT_CONFIDENCE_THRESHOLD = 0.75
+ML_FAULT_CONFIDENCE_THRESHOLD = 1
 SEQUENCE_LENGTH = 30
 
 
