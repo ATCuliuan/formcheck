@@ -112,11 +112,12 @@ def extract_and_augment(movement_code, exercise_name):
 
 if __name__ == "__main__":
     # Execution list for UI-PRMD
-    extract_and_augment("m01", "squat")
+    #extract_and_augment("m01", "squat")
     extract_and_augment("m02", "hurdle_step")
     extract_and_augment("m03", "inline_lunge")
     extract_and_augment("m04", "side_lunge")
     extract_and_augment("m05", "sit_to_stand")
+    
     extract_and_augment("m06", "standing_active_straight_leg_raise")
     extract_and_augment("m07", "standing_shoulder_abduction")
     extract_and_augment("m08", "standing_shoulder_extension")

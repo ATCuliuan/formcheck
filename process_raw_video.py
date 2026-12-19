@@ -104,6 +104,7 @@ if __name__ == "__main__":
                 elif "reverse_curl" in clean_name: exercise_name = "reverse_curl"
                 elif "concentration_curl" in clean_name: exercise_name = "concentration_curl"
                 elif "tricep_dips" in clean_name: exercise_name = "tricep_dips"
+                elif "squat" in clean_name: exercise_name = "squat"
                 else: continue  
                 
                 base_name = os.path.splitext(file_name)[0]

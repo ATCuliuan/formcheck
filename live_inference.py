@@ -7,9 +7,11 @@ from collections import deque
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
-EXERCISE = "good_morning" # Change this to test different models
+EXERCISE = "squat" # Change this to test different models
 MODEL_PATH = f"models/tflite/st_gcn_{EXERCISE}.tflite"
 SEQUENCE_LENGTH = 30
+BUFFER_LENGTH = 90    # ~3 seconds at 30 FPS (matches UI-PRMD rep length)
+MODEL_FRAMES = 30     # What the TFLite model expects
 
 # ==========================================
 # 2. TFLITE SETUP
@@ -45,6 +47,12 @@ def apply_joint_mask(sequence, exercise):
         joints_to_mask = [13, 14, 15, 17, 18, 19]
         for j in joints_to_mask:
             if j < masked_seq.shape[1]: masked_seq[:, j, :] = 0.0
+
+    elif exercise == "squat":
+     # Mask elbows & wrists so bodyweight arm positions match UI-PRMD training
+     joints_to_mask = [5, 6, 9, 10]
+     for j in joints_to_mask:
+         if j < masked_seq.shape[1]: masked_seq[:, j, :] = 0.0
                 
     elif exercise == "seated_knee_tucks":
         joints_to_mask = [14, 15, 18, 19]
@@ -54,19 +62,34 @@ def apply_joint_mask(sequence, exercise):
     return masked_seq
 
 def normalize_skeleton(sequence):
+    """Centers at Neck (joint 2), auto-aligns yaw, and scales by Torso Length ||HipCtr - Neck||."""
     norm_seq = np.copy(sequence)
     for i in range(len(norm_seq)):
         frame = norm_seq[i]
-        center = np.copy(frame[2]) 
-        shoulder_dist = np.linalg.norm(frame[4] - frame[8]) 
-        if shoulder_dist < 1e-5: shoulder_dist = 1.0 
-            
+        center = np.copy(frame[2])
+        torso_len = np.linalg.norm(frame[0] - frame[2])
+        if torso_len < 1e-5:
+            torso_len = 1.0
+
+        # Auto-align yaw so shoulders always face forward along the X-axis
+        dx = frame[4, 0] - frame[8, 0]
+        dz = frame[4, 2] - frame[8, 2]
+        theta = np.arctan2(dz, dx)
+        c, s = np.cos(theta), np.sin(theta)
+
         for j in range(25):
             if np.all(frame[j] == 0.0):
                 norm_seq[i, j] = 0.0
             else:
-                norm_seq[i, j] = (frame[j] - center) / shoulder_dist
+                rel = (frame[j] - center) / torso_len
+                x_aligned =  rel[0] * c + rel[2] * s
+                z_aligned = -rel[0] * s + rel[2] * c
+                norm_seq[i, j] = [x_aligned, rel[1], z_aligned]
     return norm_seq
+
+def resample_to_30(sequence, target_len=30):
+    idx = np.linspace(0, len(sequence) - 1, target_len).astype(int)
+    return sequence[idx]
 
 def mediapipe_to_ntu25(landmarks):
     ntu = np.zeros((25, 3))
@@ -110,46 +133,61 @@ pose = mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5)
 mp_drawing = mp.solutions.drawing_utils
 
 cap = cv2.VideoCapture(0)
-frame_buffer = deque(maxlen=SEQUENCE_LENGTH)
-current_prediction = "Waiting for 30 frames..."
-prediction_color = (0, 255, 255) 
+frame_buffer = deque(maxlen=BUFFER_LENGTH)
+current_prediction = f"Waiting for {BUFFER_LENGTH} frames..."
+prediction_color = (0, 255, 255)
 
+frame_count = 0
 while cap.isOpened():
     ret, frame = cap.read()
-    if not ret: break
-
+    if not ret:
+        break
+    frame_count += 1
+    
     image_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     results = pose.process(image_rgb)
 
-    if results.pose_landmarks:
+    if results.pose_landmarks and results.pose_world_landmarks:
         mp_drawing.draw_landmarks(frame, results.pose_landmarks, mp_pose.POSE_CONNECTIONS)
-        ntu_frame = mediapipe_to_ntu25(results.pose_landmarks)
+        ntu_frame = mediapipe_to_ntu25(results.pose_world_landmarks)
         frame_buffer.append(ntu_frame)
-        
-        if len(frame_buffer) == SEQUENCE_LENGTH:
-            raw_sequence = np.array(frame_buffer)
+
+        if len(frame_buffer) == BUFFER_LENGTH:
+            raw_sequence = resample_to_30(np.array(frame_buffer), MODEL_FRAMES)
             masked_sequence = apply_joint_mask(raw_sequence, EXERCISE)
             normalized_sequence = normalize_skeleton(masked_sequence)
-            
+
             # Check if the user is actually moving before running the AI
             if not is_moving(normalized_sequence):
                 current_prediction = "STANDING STILL - Waiting for rep..."
-                prediction_color = (150, 150, 150) # Gray
+                prediction_color = (150, 150, 150)  # Gray
             else:
                 input_data = np.expand_dims(normalized_sequence, axis=0).astype(np.float32)
                 interpreter.set_tensor(input_details[0]['index'], input_data)
                 interpreter.invoke()
                 output_data = interpreter.get_tensor(output_details[0]['index'])
-                
+
                 confidence = output_data[0]
                 predicted_class = np.argmax(confidence)
-                
+
+                if frame_count % 30 == 0:
+                 # Compare current live frame (last frame in 30-frame window) vs UI-PRMD format
+                    f = normalized_sequence[-1]
+                    var = np.mean(np.std(normalized_sequence, axis=0))
+                    print("\n" + "-" * 55)
+                    print(f"Pred: {'GOOD' if predicted_class==1 else 'BAD'} "
+                        f"(Good={confidence[1]*100:.1f}%, Bad={confidence[0]*100:.1f}%) | MotionVar={var:.4f}")
+                    print(f"  LSh(4):    {np.round(f[4], 2)}   RSh(8):    {np.round(f[8], 2)}")
+                    print(f"  HipCtr(0): {np.round(f[0], 2)}   LKnee(13): {np.round(f[13], 2)}")
+                    print(f"  LAnk(14):  {np.round(f[14], 2)}   LElb(5):   {np.round(f[5], 2)}")
+                    print(f"  Min/Max:   {normalized_sequence.min():.2f} / {normalized_sequence.max():.2f}")
+
                 if predicted_class == 1:
                     current_prediction = f"GOOD FORM ({confidence[1]*100:.1f}%)"
-                    prediction_color = (0, 255, 0) # Green
+                    prediction_color = (0, 255, 0)  # Green
                 else:
                     current_prediction = f"BAD FORM ({confidence[0]*100:.1f}%)"
-                    prediction_color = (0, 0, 255) # Red
+                    prediction_color = (0, 0, 255)  # Red
 
     cv2.putText(frame, f"Exercise: {EXERCISE.upper()}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
     cv2.putText(frame, current_prediction, (10, 70), cv2.FONT_HERSHEY_SIMPLEX, 1, prediction_color, 3)

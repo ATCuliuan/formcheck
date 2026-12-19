@@ -1,4 +1,5 @@
 import os
+import sys
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, Model
@@ -13,7 +14,7 @@ np.random.seed(42)
 tf.random.set_seed(42)
 
 # Change this to whatever exercise you are currently training
-EXERCISE = "standing_shoulder_internal_external_rotation" 
+EXERCISE = sys.argv[1] if len(sys.argv) > 1 else "pushup" 
 
 def twin_safe_split(X, y, test_size=0.2):
     """

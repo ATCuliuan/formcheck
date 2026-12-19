@@ -157,23 +157,23 @@ CUSTOM_DATASET = {
         {"url": "https://youtube.com/shorts/YEgmqqn9obo?si=xxKp9jpwTBZTsFWO", "start": 22, "end": 37}
     ],
 
-    # CORE & ABS
-    "seated_knee_tucks": [
-        {"url": "https://youtu.be/HR_1AqBmVAU?si=wG1XX6dYd6T9lHLY", "start": 2, "end": 18},
-        {"url": "https://youtube.com/shorts/x2umFUuBLRw?si=XG4xTr1itP8wsuFa", "start": 0, "end": 6},
-        {"url": "https://youtube.com/shorts/zKSNRAkSeJQ?si=TmsJXGG6TRmLvecR", "start": 0, "end": 11},
-        {"url": "https://youtube.com/shorts/FP-H-Sdk4RA?si=-ICUw4r-96OHtPH0", "start": 0, "end": 4},
-        {"url": "https://youtube.com/shorts/BhAEvKRomE0?si=Obw4qg-4Pr1RaIN-", "start": 0, "end": 8},
-        {"url": "https://youtu.be/d_up4yEZhFI?si=PFTbD6zSTwfDq3Pl", "start": 11, "end": 35},
-        {"url": "https://youtu.be/t1etqgnWrHo?si=ac3pF8fBaQliyVBu", "start": 12, "end": 21},
-        {"url": "https://youtube.com/shorts/UmhwN3ps0j8?si=6TwIs20ftH-nE4Cu", "start": 0, "end": 5},
-        {"url": "https://youtube.com/shorts/PNOXh26m0-Q?si=qvbG2M3sCYyUFWBx", "start": 0, "end": 12},
-        {"url": "https://youtu.be/1HyXlzqrJEs?si=yy1B_3Pf9BnbQAV6", "start": 3, "end": 10},
-        {"url": "https://youtube.com/shorts/_7mlIoS80y4?si=SHakXlBfyERfX-3x", "start": 0, "end": 9},
-        {"url": "https://youtu.be/7emz03H7-Bo?si=m0NBXbQ2W0ewm7dG", "start": 22, "end": 32},
-        {"url": "https://youtube.com/shorts/MNzNeH--Pgs?si=ixnU5v4o1NA9vdrQ", "start": 0, "end": 7},
-        {"url": "https://youtu.be/19Jgv1-EwJw?si=iCZGyuwOkgF_GRYA", "start": 2, "end": 12},
-        {"url": "https://youtu.be/EZIg8zkf_2M?si=ltH4bXY2N0bwAWdO", "start": 0, "end": 34}
+        # CORE & ABS
+        "seated_knee_tucks": [
+            {"url": "https://youtu.be/HR_1AqBmVAU?si=wG1XX6dYd6T9lHLY", "start": 2, "end": 18},
+            {"url": "https://youtube.com/shorts/x2umFUuBLRw?si=XG4xTr1itP8wsuFa", "start": 0, "end": 6},
+            {"url": "https://youtube.com/shorts/zKSNRAkSeJQ?si=TmsJXGG6TRmLvecR", "start": 0, "end": 11},
+            {"url": "https://youtube.com/shorts/FP-H-Sdk4RA?si=-ICUw4r-96OHtPH0", "start": 0, "end": 4},
+            {"url": "https://youtube.com/shorts/BhAEvKRomE0?si=Obw4qg-4Pr1RaIN-", "start": 0, "end": 8},
+            {"url": "https://youtu.be/d_up4yEZhFI?si=PFTbD6zSTwfDq3Pl", "start": 11, "end": 35},
+            {"url": "https://youtu.be/t1etqgnWrHo?si=ac3pF8fBaQliyVBu", "start": 12, "end": 21},
+            {"url": "https://youtube.com/shorts/UmhwN3ps0j8?si=6TwIs20ftH-nE4Cu", "start": 0, "end": 5},
+            {"url": "https://youtube.com/shorts/PNOXh26m0-Q?si=qvbG2M3sCYyUFWBx", "start": 0, "end": 12},
+            {"url": "https://youtu.be/1HyXlzqrJEs?si=yy1B_3Pf9BnbQAV6", "start": 3, "end": 10},
+            {"url": "https://youtube.com/shorts/_7mlIoS80y4?si=SHakXlBfyERfX-3x", "start": 0, "end": 9},
+            {"url": "https://youtu.be/7emz03H7-Bo?si=m0NBXbQ2W0ewm7dG", "start": 22, "end": 32},
+            {"url": "https://youtube.com/shorts/MNzNeH--Pgs?si=ixnU5v4o1NA9vdrQ", "start": 0, "end": 7},
+            {"url": "https://youtu.be/19Jgv1-EwJw?si=iCZGyuwOkgF_GRYA", "start": 2, "end": 12},
+            {"url": "https://youtu.be/EZIg8zkf_2M?si=ltH4bXY2N0bwAWdO", "start": 0, "end": 34}
     ],
     "lying_leg_raise": [
         {"url": "https://youtube.com/shorts/kLa7E4YhVQo?si=XJpD1sZ-Uy9F3_Uj", "start": 24, "end": 31},
@@ -216,7 +216,19 @@ CUSTOM_DATASET = {
         {"url": "https://youtube.com/shorts/TaqV6LmnZg0?si=JClrr9sZcKyg6C8z", "start": 0, "end": 8},
         {"url": "https://youtube.com/shorts/E90Wo668qHI?si=QIKXgHzTtbZBFXG5", "start": 0, "end": 7},
         {"url": "https://youtube.com/shorts/OqdcjoKLIvY?si=CFYhKe8wR8xF19ve", "start": 1, "end": 8}
-    ]
+    ],
+    "squat": [
+            {"url": "https://www.youtube.com/watch?v=P-yaD24bUE8", "start": 39, "end": 45},
+            {"url": "https://www.youtube.com/watch?v=rMvwVtlqjTE", "start": 22, "end": 29},
+            {"url": "https://www.youtube.com/shorts/Jag_9L-1htE", "start": 4, "end": 10},
+            {"url": "https://www.youtube.com/shorts/lRYBbchqxtI", "start": 5, "end": 8},
+            {"url": "https://www.youtube.com/shorts/SLOkdLLWj8A", "start": 10, "end": 18},
+            {"url": "https://www.youtube.com/watch?v=dO-51htz_eA", "start": 554, "end": 563},
+            {"url": "https://www.youtube.com/shorts/n_xLyzPEX7A", "start": 10, "end": 16},
+            {"url": "https://www.youtube.com/watch?v=2t3Ab7a2ZM4", "start": 106, "end": 112},
+            {"url": "https://www.youtube.com/shorts/-5LhNSMBrEs", "start": 0, "end": 6},
+            {"url": "https://www.youtube.com/shorts/4Ntle88WdKU", "start": 0, "end": 10}
+        ]
 }
 
 def download_custom_videos():

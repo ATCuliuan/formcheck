@@ -262,7 +262,14 @@ BAD_FORM_DATASET = {
         {"url": "https://youtu.be/PjVF-FF8JkU?si=h5JNqEvk94sAxLno", "start": 54, "end": 65},
         {"url": "https://youtu.be/aCa7cc8ECp8?si=sC21PY4n1M4-PPLy", "start": 65, "end": 78}
         
-    ]
+    ],
+    "squat": [
+            {"url": "https://youtube.com/shorts/lWQZKhnkTEY?si=a_qFQzXrd98WtBMQ", "start": 0, "end": 10},
+            {"url": "https://youtube.com/shorts/ZoQHhFS5eWM?si=ziNxPrtGQL0MsKfk", "start": 2, "end": 4},
+            {"url": "https://youtube.com/shorts/ZoQHhFS5eWM?si=ziNxPrtGQL0MsKfk", "start": 7, "end": 9},
+            {"url": "https://youtube.com/shorts/ZoQHhFS5eWM?si=ziNxPrtGQL0MsKfk", "start": 13, "end": 15}
+            
+        ]
 }
 
 def download_bad_videos():
